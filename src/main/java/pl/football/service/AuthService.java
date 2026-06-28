@@ -88,7 +88,7 @@ public class AuthService {
 
         userRepository.update(user);
 
-        return "Konto zostało aktywowane.";
+        return "Konto zostalo aktywowane.";
     }
 
     public LoginResponse login(User loginUser) {

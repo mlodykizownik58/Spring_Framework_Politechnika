@@ -64,7 +64,7 @@ function App() {
 
     return (
         <div className="container mt-4">
-            <h1 className="mb-4">Panel administratora</h1>
+            <h1 className="mb-4">Zarządzanie Stadionami</h1>
 
             <div className="card mb-4">
                 <div className="card-header">

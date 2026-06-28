@@ -7,7 +7,8 @@ function RegisterPage() {
         firstName: "",
         lastName: "",
         email: "",
-        password: ""
+        password: "",
+
     });
 
     const [message, setMessage] = useState("");
@@ -19,14 +20,47 @@ function RegisterPage() {
         });
     };
 
+    const validateForm = () => {
+        if (form.firstName.trim().length < 2) {
+            setMessage("Imię musi mieć minimum 2 znaki.");
+            return false;
+        }
+
+        if (form.lastName.trim().length < 2) {
+            setMessage("Nazwisko musi mieć minimum 2 znaki.");
+            return false;
+        }
+
+        if (!form.email.includes("@")) {
+            setMessage("Podaj poprawny adres email.");
+            return false;
+        }
+
+        if (form.password.length < 6) {
+            setMessage("Hasło musi mieć minimum 6 znaków.");
+            return false;
+        }
+
+
+        return true;
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        try {
+        if (!validateForm()) {
+            return;
+        }
 
+        try {
             const response = await axios.post(
                 "http://localhost:8080/ProjektKAPJBilety/api/auth/register",
-                form
+                {
+                    firstName: form.firstName,
+                    lastName: form.lastName,
+                    email: form.email,
+                    password: form.password
+                }
             );
 
             setMessage(response.data);
@@ -35,13 +69,17 @@ function RegisterPage() {
                 firstName: "",
                 lastName: "",
                 email: "",
-                password: ""
+                password: "",
+
             });
 
         } catch (error) {
-
             if (error.response) {
-                setMessage(error.response.data);
+                if (typeof error.response.data === "string") {
+                    setMessage(error.response.data);
+                } else {
+                    setMessage("Nie udało się utworzyć konta.");
+                }
             } else {
                 setMessage("Błąd połączenia z serwerem.");
             }
@@ -49,10 +87,9 @@ function RegisterPage() {
     };
 
     return (
-        <div className="container mt-4">
-
-            <div className="card">
-                <div className="card-header">
+        <div className="container mt-4" style={{ maxWidth: "600px" }}>
+            <div className="card shadow">
+                <div className="card-header bg-primary text-white">
                     Rejestracja
                 </div>
 
@@ -67,10 +104,7 @@ function RegisterPage() {
                     <form onSubmit={handleSubmit}>
 
                         <div className="mb-3">
-                            <label className="form-label">
-                                Imię
-                            </label>
-
+                            <label className="form-label">Imię</label>
                             <input
                                 className="form-control"
                                 name="firstName"
@@ -81,10 +115,7 @@ function RegisterPage() {
                         </div>
 
                         <div className="mb-3">
-                            <label className="form-label">
-                                Nazwisko
-                            </label>
-
+                            <label className="form-label">Nazwisko</label>
                             <input
                                 className="form-control"
                                 name="lastName"
@@ -95,10 +126,7 @@ function RegisterPage() {
                         </div>
 
                         <div className="mb-3">
-                            <label className="form-label">
-                                Email
-                            </label>
-
+                            <label className="form-label">Email</label>
                             <input
                                 type="email"
                                 className="form-control"
@@ -110,10 +138,7 @@ function RegisterPage() {
                         </div>
 
                         <div className="mb-3">
-                            <label className="form-label">
-                                Hasło
-                            </label>
-
+                            <label className="form-label">Hasło</label>
                             <input
                                 type="password"
                                 className="form-control"
@@ -122,12 +147,13 @@ function RegisterPage() {
                                 onChange={handleChange}
                                 required
                             />
+                            <small className="text-muted">
+                                Minimum 6 znaków.
+                            </small>
                         </div>
 
-                        <button
-                            type="submit"
-                            className="btn btn-primary"
-                        >
+
+                        <button type="submit" className="btn btn-primary w-100">
                             Zarejestruj się
                         </button>
 
@@ -135,7 +161,6 @@ function RegisterPage() {
 
                 </div>
             </div>
-
         </div>
     );
 }

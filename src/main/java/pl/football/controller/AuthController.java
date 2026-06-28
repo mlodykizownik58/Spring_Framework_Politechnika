@@ -24,9 +24,26 @@ public class AuthController {
 
     @PostMapping("/register")
     public String register(@RequestBody User user) {
-        String token = authService.register(user);
 
-        return "Konto utworzone. Link aktywacyjny: http://localhost:8080/ProjektKAPJBilety/api/auth/confirm?token=" + token;
+        if (user.getFirstName() == null || user.getFirstName().trim().isEmpty()) {
+            throw new RuntimeException("Imię jest wymagane.");
+        }
+
+        if (user.getLastName() == null || user.getLastName().trim().isEmpty()) {
+            throw new RuntimeException("Nazwisko jest wymagane.");
+        }
+
+        if (user.getEmail() == null || !user.getEmail().contains("@")) {
+            throw new RuntimeException("Podaj poprawny adres email.");
+        }
+
+        if (user.getPassword() == null || user.getPassword().length() < 6) {
+            throw new RuntimeException("Hasło musi mieć minimum 6 znaków.");
+        }
+
+        authService.register(user);
+
+        return "Konto utworzone. Link aktywacyjny został wysłany na podany adres email.";
     }
 
     @GetMapping("/confirm")

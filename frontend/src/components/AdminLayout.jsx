@@ -1,11 +1,15 @@
 import { NavLink, Outlet } from "react-router-dom";
+import { getTranslation, changeLanguage } from "../i18n";
 
 function AdminLayout() {
     const userEmail = localStorage.getItem("userEmail");
+    const currentLanguage = localStorage.getItem("language") || "PL";
+    const t = getTranslation();
 
     const handleLogout = () => {
         localStorage.removeItem("loggedIn");
         localStorage.removeItem("userEmail");
+        localStorage.removeItem("role");
         window.location.href = "/login";
     };
 
@@ -17,28 +21,55 @@ function AdminLayout() {
                         <div className="logo-icon">⚽</div>
                         <div>
                             <h4>Football Tickets</h4>
-                            <span>Admin Panel</span>
+                            <span>{t.adminPanel}</span>
                         </div>
                     </div>
 
                     <nav className="sidebar-nav">
-                        <NavLink to="/" end>📊 Dashboard</NavLink>
-                        <NavLink to="/stadiums">🏟 Stadiony</NavLink>
-                        <NavLink to="/teams">⚽ Drużyny</NavLink>
-                        <NavLink to="/matches">📅 Mecze</NavLink>
-                        <NavLink to="/tickets">🎫 Bilety</NavLink>
+                        <NavLink to="/" end>📊 {t.dashboard}</NavLink>
+                        <NavLink to="/stadiums">🏟 {t.stadiums}</NavLink>
+                        <NavLink to="/teams">⚽ {t.teams}</NavLink>
+                        <NavLink to="/matches">📅 {t.matches}</NavLink>
+                        <NavLink to="/tickets">🎫 {t.tickets}</NavLink>
                     </nav>
                 </div>
 
                 <div className="sidebar-auth">
+                    <div className="mb-3">
+                        <small>{t.language}</small>
+                        <div className="mt-2">
+                            <button
+                                className={`btn btn-sm me-2 ${
+                                    currentLanguage === "PL"
+                                        ? "btn-light"
+                                        : "btn-outline-light"
+                                }`}
+                                onClick={() => changeLanguage("PL")}
+                            >
+                                PL
+                            </button>
+
+                            <button
+                                className={`btn btn-sm ${
+                                    currentLanguage === "EN"
+                                        ? "btn-light"
+                                        : "btn-outline-light"
+                                }`}
+                                onClick={() => changeLanguage("EN")}
+                            >
+                                EN
+                            </button>
+                        </div>
+                    </div>
+
                     <div className="logged-user">
-                        Zalogowano jako:
+                        {t.loggedAs}:
                         <br />
                         <strong>{userEmail}</strong>
                     </div>
 
                     <button className="logout-button" onClick={handleLogout}>
-                        🚪 Wyloguj
+                        🚪 {t.logout}
                     </button>
                 </div>
             </aside>
@@ -46,12 +77,12 @@ function AdminLayout() {
             <main className="main-content">
                 <header className="topbar">
                     <div>
-                        <h2>System sprzedaży biletów</h2>
-                        <p>Zarządzanie meczami piłkarskimi, stadionami i biletami</p>
+                        <h2>Football Tickets</h2>
+                        <p>{t.adminPanel}</p>
                     </div>
 
                     <div className="topbar-badge">
-                        Spring MVC + React
+                        ADMIN
                     </div>
                 </header>
 

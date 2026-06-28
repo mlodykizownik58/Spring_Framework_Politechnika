@@ -8,7 +8,7 @@
 
 <h1>Projekt KAPJ Bilety</h1>
 
-<p>Spring MVC działa poprawnie.</p>
+<p>Test</p>
 
 </body>
 </html>
